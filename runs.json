@@ -1,0 +1,23 @@
+[
+  {
+    "agent_id": "a621d75e-bb40-41c7-8cbb-78f32123463c",
+    "attempt": 1,
+    "completed_at": "2026-06-07T14:30:05Z",
+    "created_at": "2026-06-07T14:29:53Z",
+    "dispatched_at": "2026-06-07T14:29:53Z",
+    "error": "{\"type\":\"error\",\"status\":400,\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The 'claude-opus-4-5' model is not supported when using Codex with a ChatGPT account.\"}}",
+    "failure_reason": "api_invalid_request",
+    "id": "a76854e6-2be0-4f11-89c4-e3cd58938cfa",
+    "issue_id": "47df7e15-3327-4fa7-8f4d-7bd579eae978",
+    "kind": "direct",
+    "max_attempts": 2,
+    "priority": 0,
+    "relative_work_dir": "fa76de9f-7b7e-472e-ab13-571fc4e7af9d/a76854e6/workdir",
+    "result": null,
+    "runtime_id": "590e301d-a8a7-408a-8c26-ad7d5f8f003f",
+    "started_at": "2026-06-07T14:29:53Z",
+    "status": "failed",
+    "work_dir": "/Users/ouyangjinfeng/multica_workspaces/fa76de9f-7b7e-472e-ab13-571fc4e7af9d/a76854e6/workdir",
+    "workspace_id": "fa76de9f-7b7e-472e-ab13-571fc4e7af9d"
+  }
+]

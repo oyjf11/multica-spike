@@ -1,0 +1,22 @@
+{
+  "assignee_id": null,
+  "assignee_type": null,
+  "created_at": "2026-06-07T14:27:16Z",
+  "creator_id": "d70a4a41-cc83-45a1-8e4d-fc6cb586beba",
+  "creator_type": "member",
+  "description": "请在当前目录创建一个 hello.txt 文件，内容为 hello world，然后停止。",
+  "due_date": null,
+  "id": "47df7e15-3327-4fa7-8f4d-7bd579eae978",
+  "identifier": "COD-2",
+  "metadata": {},
+  "number": 2,
+  "parent_issue_id": null,
+  "position": -1,
+  "priority": "none",
+  "project_id": null,
+  "start_date": null,
+  "status": "todo",
+  "title": "spike: hello world",
+  "updated_at": "2026-06-07T14:27:16Z",
+  "workspace_id": "fa76de9f-7b7e-472e-ab13-571fc4e7af9d"
+}

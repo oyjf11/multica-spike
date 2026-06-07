@@ -1,0 +1,107 @@
+[
+  {
+    "created_at": "2026-06-07T06:36:54Z",
+    "daemon_id": "019ea0cb-963d-7952-9090-647009e2a938",
+    "device_info": "ouyangjinfengdeMacBook-Air.local · codex-cli 0.133.0",
+    "id": "590e301d-a8a7-408a-8c26-ad7d5f8f003f",
+    "last_seen_at": "2026-06-07T14:28:05Z",
+    "launch_header": "codex app-server",
+    "metadata": {
+      "cli_version": "v0.3.17",
+      "launched_by": "",
+      "version": "codex-cli 0.133.0"
+    },
+    "name": "Codex (ouyangjinfengdeMacBook-Air.local)",
+    "owner_id": "d70a4a41-cc83-45a1-8e4d-fc6cb586beba",
+    "provider": "codex",
+    "runtime_mode": "local",
+    "status": "online",
+    "updated_at": "2026-06-07T14:22:08Z",
+    "visibility": "private",
+    "workspace_id": "fa76de9f-7b7e-472e-ab13-571fc4e7af9d"
+  },
+  {
+    "created_at": "2026-06-07T06:36:54Z",
+    "daemon_id": "019ea0cb-963d-7952-9090-647009e2a938",
+    "device_info": "ouyangjinfengdeMacBook-Air.local · 1.15.13",
+    "id": "31d7d922-f97a-40c2-a1ee-e329b7908aab",
+    "last_seen_at": "2026-06-07T14:28:35Z",
+    "launch_header": "opencode run (json)",
+    "metadata": {
+      "cli_version": "v0.3.17",
+      "launched_by": "desktop",
+      "version": "1.15.13"
+    },
+    "name": "Opencode (ouyangjinfengdeMacBook-Air.local)",
+    "owner_id": "d70a4a41-cc83-45a1-8e4d-fc6cb586beba",
+    "provider": "opencode",
+    "runtime_mode": "local",
+    "status": "online",
+    "updated_at": "2026-06-07T07:33:13Z",
+    "visibility": "private",
+    "workspace_id": "fa76de9f-7b7e-472e-ab13-571fc4e7af9d"
+  },
+  {
+    "created_at": "2026-06-07T06:36:54Z",
+    "daemon_id": "019ea0cb-963d-7952-9090-647009e2a938",
+    "device_info": "ouyangjinfengdeMacBook-Air.local · 2026.3.7",
+    "id": "5c0b9bb9-06ae-4607-b88e-56188b39220b",
+    "last_seen_at": "2026-06-07T14:28:35Z",
+    "launch_header": "openclaw agent (json)",
+    "metadata": {
+      "cli_version": "v0.3.17",
+      "launched_by": "desktop",
+      "version": "2026.3.7"
+    },
+    "name": "Openclaw (ouyangjinfengdeMacBook-Air.local)",
+    "owner_id": "d70a4a41-cc83-45a1-8e4d-fc6cb586beba",
+    "provider": "openclaw",
+    "runtime_mode": "local",
+    "status": "online",
+    "updated_at": "2026-06-07T07:33:20Z",
+    "visibility": "private",
+    "workspace_id": "fa76de9f-7b7e-472e-ab13-571fc4e7af9d"
+  },
+  {
+    "created_at": "2026-06-07T06:36:54Z",
+    "daemon_id": "019ea0cb-963d-7952-9090-647009e2a938",
+    "device_info": "ouyangjinfengdeMacBook-Air.local · Hermes Agent v0.15.1 (2026.5.29)",
+    "id": "1538e268-96de-4dc9-8874-ca0911e80e08",
+    "last_seen_at": "2026-06-07T14:28:05Z",
+    "launch_header": "hermes acp",
+    "metadata": {
+      "cli_version": "v0.3.17",
+      "launched_by": "",
+      "version": "Hermes Agent v0.15.1 (2026.5.29)"
+    },
+    "name": "Hermes (ouyangjinfengdeMacBook-Air.local)",
+    "owner_id": "d70a4a41-cc83-45a1-8e4d-fc6cb586beba",
+    "provider": "hermes",
+    "runtime_mode": "local",
+    "status": "online",
+    "updated_at": "2026-06-07T14:22:08Z",
+    "visibility": "private",
+    "workspace_id": "fa76de9f-7b7e-472e-ab13-571fc4e7af9d"
+  },
+  {
+    "created_at": "2026-06-07T06:36:54Z",
+    "daemon_id": "019ea0cb-963d-7952-9090-647009e2a938",
+    "device_info": "ouyangjinfengdeMacBook-Air.local · 2.1.119 (Claude Code)",
+    "id": "4e7c2144-4e99-464d-af18-3b05441656f2",
+    "last_seen_at": "2026-06-07T14:28:05Z",
+    "launch_header": "claude (stream-json)",
+    "metadata": {
+      "cli_version": "v0.3.17",
+      "launched_by": "",
+      "version": "2.1.119 (Claude Code)"
+    },
+    "name": "Claude (ouyangjinfengdeMacBook-Air.local)",
+    "owner_id": "d70a4a41-cc83-45a1-8e4d-fc6cb586beba",
+    "provider": "claude",
+    "runtime_mode": "local",
+    "status": "online",
+    "updated_at": "2026-06-07T14:22:08Z",
+    "visibility": "private",
+    "workspace_id": "fa76de9f-7b7e-472e-ab13-571fc4e7af9d"
+  }
+]

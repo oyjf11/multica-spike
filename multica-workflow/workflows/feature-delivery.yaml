@@ -1,0 +1,36 @@
+id: feature-delivery
+version: 1
+
+budget:
+  max_total_attempts: 12
+  max_stage_attempts: 3
+  max_runtime_minutes: 120
+
+stages:
+  - id: design
+    agent: claude-architect
+    output: [artifacts/spec/result.json]
+    next: [implement]
+
+  - id: implement
+    agent: deepseek-impl
+    fallback: gpt-impl-fallback
+    max_fallback_after: 2
+    output: [artifacts/implementation/result.json]
+    on_pass: review
+    on_fail: design
+
+  - id: review
+    agent: claude-reviewer
+    output: [artifacts/review/result.json]
+    on_pass: test
+    on_fail: implement
+
+  - id: test
+    agent: deepseek-tester
+    output: [artifacts/test/result.json]
+    on_pass: acceptance
+    on_fail: implement
+
+  - id: acceptance
+    type: human_approval

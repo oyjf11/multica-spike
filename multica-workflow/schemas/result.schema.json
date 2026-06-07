@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["schema_version", "workflow_run_id", "stage", "status", "commit_sha", "artifacts", "checks", "blockers"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "workflow_run_id": { "type": "string" },
+    "stage": { "type": "string" },
+    "status": { "type": "string", "enum": ["passed", "failed"] },
+    "commit_sha": { "type": "string" },
+    "artifacts": { "type": "array", "items": { "type": "string" } },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "command", "exit_code"],
+        "properties": {
+          "name": { "type": "string" },
+          "status": { "type": "string" },
+          "command": { "type": "string" },
+          "exit_code": { "type": "integer" }
+        }
+      }
+    },
+    "blockers": { "type": "array" }
+  },
+  "additionalProperties": true
+}

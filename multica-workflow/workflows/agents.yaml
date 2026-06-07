@@ -1,0 +1,35 @@
+agents:
+  claude-architect:
+    id: a621d75e-bb40-41c7-8cbb-78f32123463c
+    cli: claude
+    model: claude-sonnet-4-6
+    cost_tier: mid
+    runtime_id: 4e7c2144-4e99-464d-af18-3b05441656f2
+
+  claude-reviewer:
+    id: 80672460-8cc4-4cce-a377-32d40d1af3f0
+    cli: claude
+    model: claude-sonnet-4-6
+    cost_tier: mid
+    runtime_id: 4e7c2144-4e99-464d-af18-3b05441656f2
+
+  deepseek-impl:
+    id: 6fc2af4c-b8aa-4341-bbf0-e273424982eb
+    cli: opencode
+    model: deepseek/deepseek-chat
+    cost_tier: low
+    runtime_id: 31d7d922-f97a-40c2-a1ee-e329b7908aab
+
+  deepseek-tester:
+    id: a43c5cd7-dc8c-4b3e-8c8a-1db95e95c70d
+    cli: opencode
+    model: deepseek/deepseek-chat
+    cost_tier: lowest
+    runtime_id: 31d7d922-f97a-40c2-a1ee-e329b7908aab
+
+  gpt-impl-fallback:
+    id: 182f510c-ee13-4e94-91cc-9f47291184ea
+    cli: codex
+    model: gpt-4o
+    cost_tier: high
+    runtime_id: 590e301d-a8a7-408a-8c26-ad7d5f8f003f
