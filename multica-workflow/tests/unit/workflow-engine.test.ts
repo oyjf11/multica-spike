@@ -70,7 +70,7 @@ describe("WorkflowEngine", () => {
     const validator = { validate: vi.fn().mockResolvedValue({ passed: true, reason: null }) };
 
     const engine = new WorkflowEngine(wf, client as never, poller as never, validator as never);
-    const run = await engine.startRun("wf-001");
+    const run = await engine.startRun("wf-001", "test requirement");
     expect(run.status).toBe("completed");
     expect(client.createIssue).toHaveBeenCalledOnce();
     expect(client.assignIssue).toHaveBeenCalledOnce();
@@ -84,7 +84,7 @@ describe("WorkflowEngine", () => {
     const validator = { validate: vi.fn().mockResolvedValue({ passed: false, reason: "checks failed" }) };
 
     const engine = new WorkflowEngine(wf, client as never, poller as never, validator as never);
-    const run = await engine.startRun("wf-002");
+    const run = await engine.startRun("wf-002", "test requirement");
     expect(run.status).toBe("failed");
     expect(validator.validate).toHaveBeenCalledTimes(3);
   });
@@ -97,7 +97,7 @@ describe("WorkflowEngine", () => {
       .mockResolvedValueOnce({ passed: true, reason: null }) };
 
     const engine = new WorkflowEngine(wf, client as never, poller as never, validator as never);
-    const run = await engine.startRun("wf-003");
+    const run = await engine.startRun("wf-003", "test requirement");
     expect(run.status).toBe("completed");
     const calls = client.assignIssue.mock.calls as Array<[{ agentName: string }]>;
     expect(calls[1][0].agentName).toBe("gpt-fallback");
@@ -113,7 +113,41 @@ describe("WorkflowEngine", () => {
     const validator = { validate: vi.fn().mockResolvedValue({ passed: false, reason: "fail" }) };
 
     const engine = new WorkflowEngine(tightWf, client as never, poller as never, validator as never);
-    const run = await engine.startRun("wf-004");
+    const run = await engine.startRun("wf-004", "test requirement");
     expect(run.status).toBe("failed");
+  });
+
+  describe("human_approval stage", () => {
+    const approvalWf: WorkflowDefinition = {
+      id: "approval-wf",
+      version: 1,
+      budget: { max_total_attempts: 12, max_stage_attempts: 3, max_runtime_minutes: 120 },
+      agents: {},
+      stages: [{ id: "acceptance", type: "human_approval" }],
+    };
+
+    it("completes run when user approves", async () => {
+      const prompt = vi.fn().mockResolvedValue("y");
+      const engine = new WorkflowEngine(
+        approvalWf,
+        {} as never, {} as never, {} as never,
+        prompt,
+      );
+      const run = await engine.startRun("wf-approve-yes", "test requirement");
+      expect(run.status).toBe("completed");
+      expect(prompt).toHaveBeenCalledOnce();
+    });
+
+    it("fails run when user rejects", async () => {
+      const prompt = vi.fn().mockResolvedValue("n");
+      const engine = new WorkflowEngine(
+        approvalWf,
+        {} as never, {} as never, {} as never,
+        prompt,
+      );
+      const run = await engine.startRun("wf-approve-no", "test requirement");
+      expect(run.status).toBe("failed");
+      expect(prompt).toHaveBeenCalledOnce();
+    });
   });
 });

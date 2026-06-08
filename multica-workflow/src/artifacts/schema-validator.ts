@@ -13,11 +13,20 @@ const schema = JSON.parse(
 const ajv = new Ajv();
 const validateSchema = ajv.compile(schema);
 
+// Known result.json locations per stage, tried in order
+const RESULT_CANDIDATES = [
+  "result.json",
+  "artifacts/spec/result.json",
+  "artifacts/implementation/result.json",
+  "artifacts/review/result.json",
+  "artifacts/test/result.json",
+];
+
 export class SchemaValidator {
   async validate(workDir: string): Promise<GateResult> {
-    const resultPath = join(workDir, "result.json");
+    const resultPath = RESULT_CANDIDATES.map((p) => join(workDir, p)).find(existsSync);
 
-    if (!existsSync(resultPath)) {
+    if (!resultPath) {
       return { passed: false, reason: "result.json not found in work_dir" };
     }
 

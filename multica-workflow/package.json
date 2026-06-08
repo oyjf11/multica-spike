@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit",
-    "start": "MULTICA_BIN=/Applications/Multica.app/Contents/Resources/app.asar.unpacked/resources/bin/multica node --experimental-vm-modules --input-type=module src/cli.ts",
+    "compile": "tsc --outDir dist && cp -r schemas dist/schemas",
+    "start": "npm run compile && MULTICA_BIN=/Applications/Multica.app/Contents/Resources/app.asar.unpacked/resources/bin/multica node dist/src/cli.js",
     "test": "vitest run",
     "test:integration": "MULTICA_BIN=/Applications/Multica.app/Contents/Resources/app.asar.unpacked/resources/bin/multica vitest run tests/integration"
   },

@@ -14,9 +14,16 @@ const ROOT = join(__dirname, "..");
 const workflowPath = process.argv[2] ?? join(ROOT, "workflows/feature-delivery.yaml");
 const agentsPath   = process.argv[3] ?? join(ROOT, "workflows/agents.yaml");
 const runId        = process.argv[4] ?? `wf-${randomUUID().slice(0, 8)}`;
+const requirement  = process.argv[5] ?? "";
+
+if (!requirement) {
+  console.error("Usage: npm start [workflow.yaml] [agents.yaml] [runId] <requirement>");
+  process.exit(1);
+}
 
 console.log(`Loading workflow: ${workflowPath}`);
 console.log(`Run ID: ${runId}`);
+console.log(`Requirement: ${requirement}`);
 
 const wf        = loadWorkflow(workflowPath, agentsPath);
 const client    = new MulticaClient();
@@ -25,7 +32,7 @@ const validator = new SchemaValidator();
 const engine    = new WorkflowEngine(wf, client, poller, validator);
 
 try {
-  const run = await engine.startRun(runId);
+  const run = await engine.startRun(runId, requirement);
   console.log(`\nWorkflow finished: status=${run.status}`);
   if (run.status !== "completed") {
     process.exit(1);
